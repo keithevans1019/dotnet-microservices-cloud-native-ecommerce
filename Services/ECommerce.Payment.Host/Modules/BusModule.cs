@@ -2,6 +2,7 @@
 using Autofac;
 using ECommerce.Common;
 using ECommerce.Payment.Host.Consumers;
+using ECommerce.Services.Common.Logging;
 using MassTransit;
 
 namespace ECommerce.Payment.Host.Modules
@@ -35,6 +36,8 @@ namespace ECommerce.Payment.Host.Modules
                         e.Consumer<InitiatePaymentCommandConsumer>(context);
                     });
                 });
+
+                MassTransitAppender.Bus = busControl;
 
                 return busControl;
             })

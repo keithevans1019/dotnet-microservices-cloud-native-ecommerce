@@ -1,15 +1,21 @@
 ﻿using System;
+using System.IO;
+using System.Reflection;
 using System.Threading;
+using System.Xml;
 using Autofac;
 using ECommerce.Common;
 using ECommerce.Payment.Host.Modules;
 using ECommerce.Services.Common.Configuration;
+using log4net;
 using MassTransit;
 
 namespace ECommerce.Payment.Host
 {
     public class Host
     {
+        private static ILog Logger = LogManager.GetLogger(typeof(Host));
+
         public Host()
         {
         }
@@ -28,7 +34,7 @@ namespace ECommerce.Payment.Host
             var bus = container.Resolve<IBusControl>();
             bus.Start();
 
-            Console.WriteLine("Running Payment microservice.");
+            Logger.Info("Running Payment microservice.");
             Thread.Sleep(int.MaxValue);
         }
     }
