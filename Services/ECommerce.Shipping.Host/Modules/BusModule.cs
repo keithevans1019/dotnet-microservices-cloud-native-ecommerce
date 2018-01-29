@@ -1,6 +1,7 @@
 ﻿using System;
 using Autofac;
 using ECommerce.Common;
+using ECommerce.Services.Common.Logging;
 using ECommerce.Shipping.Host.Consumers;
 using MassTransit;
 
@@ -40,6 +41,8 @@ namespace ECommerce.Shipping.Host.Modules
                         e.Consumer<InitiateOrderPackingCommandConsumer>(context);
                     });
                 });
+
+                MassTransitAppender.Bus = busControl;
 
                 return busControl;
             })
