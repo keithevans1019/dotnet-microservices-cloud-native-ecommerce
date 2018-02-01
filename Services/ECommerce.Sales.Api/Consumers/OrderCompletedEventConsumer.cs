@@ -27,7 +27,8 @@ namespace ECommerce.Sales.Api.Consumers
                 var order = ctx.Orders.FirstOrDefault(t => t.OrderId == context.Message.OrderId && t.CustomerId == context.Message.CustomerId);
                 if (order != null)
                 {
-                    order.Status = OrderStatus.Shipped;
+                    order.Status &= ~OrderStatus.Submitted; // unsettings Submitted state
+                    order.Status |= OrderStatus.Shipped; // setting Shipped state
                     ctx.SaveChanges();
                 }
             }
